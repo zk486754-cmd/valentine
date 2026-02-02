@@ -1,0 +1,83 @@
+index.html<!DOCTYPE html>
+<html>
+<head>
+    <title>Be My Valentine ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body{
+            text-align:center;
+            font-family:Arial, sans-serif;
+            background:#ffe6f0;
+            margin:0;
+            height:100vh;
+            overflow:hidden;
+        }
+        h1{
+            color:#ff1a75;
+            margin-top:80px;
+        }
+        button{
+            padding:12px 25px;
+            font-size:20px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            position:absolute;
+            color:white;
+            transition:0.3s;
+        }
+        #yes{
+            background:#28a745;
+            left:38%;
+            top:55%;
+        }
+        #no{
+            background:#dc3545;
+            left:58%;
+            top:55%;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Will you be my Valentine? ❤️</h1>
+
+<button id="yes" onclick="sayYes()">Yes 💖</button>
+<button id="no" onmouseover="moveNo()" ontouchstart="moveNo()">No 😜</button>
+
+<script>
+const messages = [
+"No 😜","Are you sure? 😢","Think again! 🤭",
+"Please don’t! 🥺","Say Yes ❤️","Catch me 😂",
+"Not this one 😏","Try again 😜","I’m running! 🏃‍♂️"
+];
+
+function sayYes(){
+    var end = Date.now() + 2000;
+    (function frame(){
+        confetti({particleCount:7,angle:60,spread:55,origin:{x:0}});
+        confetti({particleCount:7,angle:120,spread:55,origin:{x:1}});
+        if(Date.now()<end){requestAnimationFrame(frame);}
+    })();
+
+    document.body.innerHTML =
+    "<h1 style='margin-top:40vh;color:#ff1a75;'>Yayyyy! ❤️ You made my day! 💖</h1>";
+}
+
+function moveNo(){
+    var btn=document.getElementById('no');
+
+    btn.innerText = messages[Math.floor(Math.random()*messages.length)];
+
+    var maxX = window.innerWidth - btn.offsetWidth - 20;
+    var maxY = window.innerHeight - btn.offsetHeight - 20;
+
+    btn.style.left = Math.random()*maxX + 'px';
+    btn.style.top = Math.random()*maxY + 'px';
+}
+</script>
+
+</body>
+</html>
